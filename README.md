@@ -2,6 +2,8 @@
 
 **Software Engineer · FinTech & BI Systems · Lahore, Pakistan**
 
+**[hasnat-ahmed.vercel.app](https://hasnat-ahmed.vercel.app)** · my portfolio site
+
 I build the reporting, data pipelines and backend services behind payment systems: SQL that stays fast on large financial datasets, ETL and batch jobs for time-sensitive data, and Java and Python services around them.
 
 - Software Engineer at **i2c Inc.**, working on fintech reporting and analytics, ETL and batch scheduling, and Java Spring Boot services.
@@ -77,4 +79,4 @@ The bundled jobs only simulate work.
 
 ## Contact
 
-[LinkedIn](https://linkedin.com/in/hasnaat93) · hasnaat93@gmail.com
+[Portfolio](https://hasnat-ahmed.vercel.app) · [LinkedIn](https://linkedin.com/in/hasnaat93) · hasnaat93@gmail.com
