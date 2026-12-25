@@ -4,11 +4,69 @@
 
 **[hasnat-ahmed.vercel.app](https://hasnat-ahmed.vercel.app)** · my portfolio site
 
+Recent work: five [agent projects](#agent-projects), each built around an invented client problem.
+
 I build the reporting, data pipelines and backend services behind payment systems: SQL that stays fast on large financial datasets, ETL and batch jobs for time-sensitive data, and Java and Python services around them.
 
 - Software Engineer at **i2c Inc.**, working on fintech reporting and analytics, ETL and batch scheduling, and Java Spring Boot services.
 - Analytics engineering on the side: real-time data pipelines in Python and MongoDB.
 - BS Computer Science, University of Engineering and Technology (UET), Lahore.
+
+## Agent projects
+
+Five projects on putting an AI agent to work where a mistake costs something: writes that need approval, citations that get checked, queries that are governed, a coding agent held to an approved spec. Each repo starts from a short brief for an invented client.
+
+All data is synthetic and every company here is invented. The hosted demos replay recorded model decisions against live tools, so no model runs on the sites. Where a project has a Messages API driver, it was only tested against a fake server, never the live API.
+
+### [signoff-ops](https://github.com/hasnaat93/signoff-ops) · [live demo](https://signoff-ops.vercel.app)
+
+An agent drafts a bug triage for an invented freight carrier, and the host decides what it may write.
+
+- **Gated writes:** each write stops at an approval slip that shows the exact arguments. The approval is bound to a hash of them, so changing one argument voids it.
+- **No doubled effects:** the host derives idempotency keys, so a repeated write returns the stored record. Every step goes into a hash-chained journal.
+- **Policy:** a policy file sorts each tool into read, write or denied, and a tool that is not listed is denied. The three services are MCP servers.
+
+The services are simulated and there is one approver role, no accounts.
+
+### [citebase-kb](https://github.com/hasnaat93/citebase-kb) · [live demo](https://citebase-kb.vercel.app)
+
+Permission-aware search over an invented company's PDF, Word, Markdown and text documents, with checked citations.
+
+- **Permissions:** each role is served from an index built only from the documents it may see, and the role is set by the server, never by the model.
+- **Retrieval:** a hand-written BM25 compared against vector methods, with the method chosen by a stated rule.
+- **Citations:** an answer sentence is kept only if its quote is in a passage the run retrieved and the role may see. The rest are dropped.
+
+The role switch is a demo, not a login, and the citation checker is known to miss claims altered by negation.
+
+### [faultline-rca](https://github.com/hasnaat93/faultline-rca) · [live demo](https://faultline-rca.vercel.app)
+
+An incident investigator for an invented online grocer.
+
+- **Two agents:** one plans and queries evidence, and a second, in a fresh context, tries to knock down its draft.
+- **Checked evidence:** a deterministic checker confirms that every cited evidence id exists, was seen in the run and contains the quoted text, and removes or downgrades claims that fail.
+- **Read-only:** the evidence tools run over MCP and cannot change anything. A next step that needs action is marked as needing human approval.
+
+No baseline was measured and none is claimed. The prompt-injection scan misses paraphrased and non-English attacks, and the repo says so.
+
+### [plainquery-bi](https://github.com/hasnaat93/plainquery-bi) · [live demo](https://plainquery-bi.vercel.app)
+
+Natural-language analytics over a synthetic parcel-locker dataset.
+
+- **Governed metrics:** metrics are defined in YAML, and ambiguous words such as "active lockers" trigger a question instead of a guess.
+- **Guarded SQL:** compiled queries pass a sqlglot guard (one SELECT, allow-listed tables, columns and functions, a row limit) and run on read-only DuckDB.
+- **Bound numbers:** an answer is accepted only if each number in it is tied to a cell of the result set.
+
+Read-only, with no accounts. The gold set is small, and its results are described, not claimed as a win.
+
+### [specgate-dev](https://github.com/hasnaat93/specgate-dev) · [live demo](https://specgate-dev.vercel.app)
+
+A Claude Code plugin that holds a coding agent to a human-approved spec, with the rules in hooks and not in prompts. It has no MCP server and no Messages API driver.
+
+- **Spec first:** a ticket becomes a spec with open questions and acceptance criteria. Approval is bound to the hash of the text, and tests are written before code.
+- **Hooks:** a hook sees every tool call and denies writes before approval, edits to protected files, git writes and any shell command outside a few exact shapes. On an error it denies.
+- **Traceability:** tests are tagged to criteria, and a matrix links each requirement to its tests and code. The site runs the same gate in the browser.
+
+It is not a sandbox, because a test the agent writes still runs on the host. The stakeholder answers in the recordings were scripted, and it was only tested on Windows.
 
 ## Featured projects
 
@@ -71,6 +129,7 @@ The bundled jobs only simulate work.
 
 | | |
 |---|---|
+| **AI engineering** | Agent loops with tool use, MCP servers and clients, Claude Code hooks, skills and headless runs, approval gates, citation checking, evals, replayable recordings |
 | **Backend** | Java, Spring Boot, REST APIs, Python, C#, .NET |
 | **Databases** | PostgreSQL, MySQL, Greenplum, Informix, MongoDB |
 | **Data engineering** | SQL optimization, ETL/ELT, data warehousing, data modeling, batch scheduling |
