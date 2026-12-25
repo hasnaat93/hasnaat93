@@ -23,7 +23,7 @@ All data is synthetic and every company here is invented. The hosted demos repla
 An incident investigator for an invented online grocer.
 
 - **Two agents:** one plans and queries evidence, and a second, in a fresh context, tries to knock down its draft.
-- **Checked evidence:** a deterministic checker confirms that every cited evidence id exists, was seen in the run and contains the quoted text, and removes or downgrades claims that fail.
+- **Checked evidence:** a deterministic checker confirms that each cited evidence id exists, was seen in the run and contains the quoted text. A claim presented as confirmed or likely loses that label, or is removed, when too few of its citations hold.
 - **Read-only:** the evidence tools run over MCP and cannot change anything. A next step that needs action is marked as needing human approval.
 
 No baseline was measured and none is claimed. The prompt-injection scan misses paraphrased and non-English attacks, and the repo says so.
@@ -43,16 +43,16 @@ Read-only, with no accounts. The gold set is small.
 A Claude Code plugin that holds a coding agent to a human-approved spec, with the rules in hooks and not in prompts. It has no MCP server and no Messages API driver.
 
 - **Spec first:** a ticket becomes a spec with open questions and acceptance criteria. Approval is bound to the hash of the text, and tests are written before code.
-- **Hooks:** a hook sees every tool call and denies writes before approval, edits to protected files, git writes and any shell command outside a few exact shapes. On an error it denies.
-- **Traceability:** tests are tagged to criteria, and a matrix links each requirement to its tests and code. The site runs the same gate in the browser.
+- **Hooks:** a hook sees every tool call and denies writes to source and tests before approval, edits to protected files, git writes and any shell command outside a few exact shapes. On an error it denies.
+- **Traceability:** tests are tagged to criteria, and a matrix links each requirement to its criteria and tests, with likely source files listed beside it. The site runs the same gate in the browser.
 
-It is not a sandbox, because a test the agent writes still runs on the host. The stakeholder answers and the approval in the recordings were scripted, and it was only tested on Windows.
+It is not a sandbox, because a test the agent writes still runs on the host. The stakeholder answers and the approval in the recordings were scripted. I ran it by hand only on Windows; CI also runs the Node tests on Ubuntu.
 
 ### [citebase-kb](https://github.com/hasnaat93/citebase-kb) · [live demo](https://citebase-kb.vercel.app)
 
 Permission-aware search over an invented company's PDF, Word, Markdown and text documents, with checked citations.
 
-- **Permissions:** each role is served from an index built only from the documents it may see, and the role is set by the server, never by the model.
+- **Permissions:** each role is served from an index built only from the documents it may see. The role is fixed outside the model, and no tool accepts one.
 - **Retrieval:** a hand-written BM25 compared against vector methods, with the method chosen by a stated rule.
 - **Citations:** an answer sentence is kept only if its quote is in a passage the run retrieved and the role may see. The rest are dropped.
 
@@ -62,9 +62,9 @@ The role switch is a demo, not a login, and the citation checker is known to mis
 
 An agent drafts a bug triage for an invented freight carrier, and the host decides what it may write.
 
-- **Gated writes:** each write stops at an approval slip that shows the exact arguments. The approval is bound to a hash of them, so changing one argument voids it.
+- **Gated writes:** each write the policy allows stops at an approval slip that shows the exact arguments. The approval is bound to a hash of them, so changing one argument voids it.
 - **No doubled effects:** the host derives idempotency keys, so a repeated write returns the stored record. Every step goes into a hash-chained journal.
-- **Policy:** a policy file sorts each tool into read, write or denied, and a tool that is not listed is denied. The three services are MCP servers.
+- **Policy:** a policy file sorts each tool into read or write, and a tool that is not listed is denied. The three services are MCP servers.
 
 The services are simulated and there is one approver role, no accounts.
 
