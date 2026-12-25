@@ -43,7 +43,7 @@ Read-only, with no accounts. The gold set is small.
 A Claude Code plugin that holds a coding agent to a human-approved spec, with the rules in hooks and not in prompts. It has no MCP server and no Messages API driver.
 
 - **Spec first:** a ticket becomes a spec with open questions and acceptance criteria. Approval is bound to the hash of the text, and tests are written before code.
-- **Hooks:** a hook sees every tool call and denies writes to source and tests before approval, edits to protected files, git writes and any shell command outside a few exact shapes. On an error it denies.
+- **Hooks:** a hook sees every tool call and denies writes to source and tests before approval, edits to protected files, git writes and any shell command outside a few exact shapes. If it hits an error while it runs, it denies.
 - **Traceability:** tests are tagged to criteria, and a matrix links each requirement to its criteria and tests, with likely source files listed beside it. The site runs the same gate in the browser.
 
 It is not a sandbox, because a test the agent writes still runs on the host. The stakeholder answers and the approval in the recordings were scripted. I ran it by hand only on Windows; CI also runs the Node tests on Ubuntu.
@@ -56,7 +56,7 @@ Permission-aware search over an invented company's PDF, Word, Markdown and text 
 - **Retrieval:** a hand-written BM25 compared against vector methods, with the method chosen by a stated rule.
 - **Citations:** an answer sentence is kept only if its quote is in a passage the run retrieved and the role may see. The rest are dropped.
 
-The role switch is a demo, not a login, and the citation checker is known to miss claims altered by negation.
+The role switch is a demo, not a login, and the citation checker is lexical, so it misses some altered claims, such as a negation or a swapped noun.
 
 ### [signoff-ops](https://github.com/hasnaat93/signoff-ops) · [live demo](https://signoff-ops.vercel.app)
 
